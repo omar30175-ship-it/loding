@@ -35,8 +35,36 @@ body {
   gap: 16px;
 }
 
+.spinner {
+  position: relative;
+  width: min(280px, 68vw);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+
+.spinner-ring {
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 48deg,
+    rgba(45, 139, 220, 0.18) 48deg,
+    #1688d9 300deg,
+    #70c9f8 360deg
+  );
+  mask: radial-gradient(circle, transparent 61%, #000 62%);
+  -webkit-mask: radial-gradient(circle, transparent 61%, #000 62%);
+  filter: drop-shadow(0 10px 16px rgba(31, 132, 210, 0.18));
+  animation: spin 1.15s linear infinite;
+}
+
 .loading-image {
-  width: min(300px, 75vw);
+  position: relative;
+  z-index: 1;
+  width: 76%;
   height: auto;
   display: block;
   mix-blend-mode: multiply;
@@ -57,6 +85,12 @@ body {
   width: 1.2em;
   text-align: right;
   animation: dots 1.4s steps(4, end) infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes dots {
