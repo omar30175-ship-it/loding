@@ -3,22 +3,61 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>جارٍ التحميل</title>
+    <title>مكتبة أنيميشن اللودنج</title>
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
-    <main class="loading-page" aria-label="صفحة التحميل">
-      <div class="loading-card" role="status" aria-live="polite">
-        <div class="spinner" aria-label="جارٍ التحميل">
-          <span class="spinner-ring"></span>
-          <img
-            class="loading-image"
-            src="https://img.magnific.com/free-vector/loading-circles-blue-gradient_78370-2646.jpg?semt=ais_hybrid&w=740&q=80"
-            alt="دوائر تحميل بتدرج أزرق"
-          >
-        </div>
-        <p class="loading-text">جارٍ التحميل<span class="dots" aria-hidden="true"></span></p>
+    <header class="app-header">
+      <a class="brand" href="#" aria-label="مكتبة اللودنج">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Loading<span>Lab</span></span>
+      </a>
+      <div class="header-actions">
+        <span class="count-badge" id="countBadge">100 لودنج</span>
+        <button class="icon-button" id="themeButton" type="button" aria-label="تغيير النمط" title="تغيير النمط">
+          <span aria-hidden="true">◐</span>
+        </button>
       </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">مكتبة متحركة مجانية</p>
+          <h1>اختر اللودنج المناسب لموقعك</h1>
+          <p class="subtitle">100 تصميم جاهز للنسخ والاستخدام مباشرة في مشاريعك.</p>
+        </div>
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="ابحث عن لودنج..." autocomplete="off">
+        </label>
+      </section>
+
+      <nav class="filters" id="filters" aria-label="تصنيفات اللودنج"></nav>
+      <section class="loader-grid" id="loaderGrid" aria-live="polite"></section>
     </main>
+
+    <dialog class="code-dialog" id="codeDialog">
+      <div class="dialog-header">
+        <div>
+          <p class="dialog-kicker">الكود جاهز للاستخدام</p>
+          <h2 id="dialogTitle">لودنج</h2>
+        </div>
+        <button class="icon-button" id="closeDialog" type="button" aria-label="إغلاق">×</button>
+      </div>
+      <div class="dialog-preview" id="dialogPreview"></div>
+      <div class="code-tabs" role="tablist" aria-label="نوع الكود">
+        <button class="tab active" type="button" data-tab="html">HTML</button>
+        <button class="tab" type="button" data-tab="css">CSS</button>
+      </div>
+      <pre class="code-block"><code id="codeOutput"></code></pre>
+      <button class="copy-button" id="copyButton" type="button">
+        <span aria-hidden="true">⧉</span>
+        نسخ الكود
+      </button>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">تم نسخ الكود</div>
+    <script src="app.js"></script>
   </body>
 </html>
